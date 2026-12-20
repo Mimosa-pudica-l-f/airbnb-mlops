@@ -33,7 +33,8 @@ hist = pd.DataFrame({
     "new": pd.cut(new["prediction"], bins).value_counts(normalize=True, sort=False),
 })
 hist.index = hist.index.astype(str)
-st.bar_chart(hist, stack=False)
+# sort=False, а то Streamlit сортировал интервалы как текст: (100, 150] раньше (50, 100]
+st.bar_chart(hist, stack=False, sort=False)
 
 st.subheader("Средний прогноз по типу жилья, GBP")
 by_room = pd.DataFrame({
